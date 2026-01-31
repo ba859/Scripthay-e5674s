@@ -1,0 +1,38 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+-- Loading UI
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+gui.ResetOnSpawn = false
+
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.fromScale(0.3, 0.12)
+frame.Position = UDim2.fromScale(0.35, 0.44)
+frame.BackgroundColor3 = Color3.fromRGB(20,20,20)
+frame.BorderSizePixel = 0
+frame.BackgroundTransparency = 0.1
+frame.Name = "LoadingFrame"
+frame.AnchorPoint = Vector2.new(0,0)
+
+local uic = Instance.new("UICorner", frame)
+uic.CornerRadius = UDim.new(0,12)
+
+local text = Instance.new("TextLabel", frame)
+text.Size = UDim2.fromScale(1,1)
+text.BackgroundTransparency = 1
+text.Text = "script hay độc lạ🇻🇳"
+text.TextColor3 = Color3.fromRGB(255,255,255)
+text.Font = Enum.Font.GothamBold
+text.TextScaled = true
+
+-- Load script
+task.spawn(function()
+    task.wait(1.5)
+    pcall(function()
+        loadstring(game:HttpGet(
+            "https://raw.githubusercontent.com/ba859/Scripthay-ocla/refs/heads/main/R%20dance%20y36",
+            true
+        ))()
+    end)
+    gui:Destroy()
+end)
